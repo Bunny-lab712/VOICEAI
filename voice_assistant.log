@@ -1,0 +1,704 @@
+2025-02-12 23:33:48,546 - ERROR - Image file not found at: D:\projects\VOICEAi\icon.png
+2025-02-12 23:37:36,281 - ERROR - Image file not found at: D:\projects\VOICEAi\icon.png
+2025-02-12 23:37:56,733 - ERROR - Image file not found at: D:\projects\VOICEAi\icon.png
+2025-02-12 23:41:23,825 - ERROR - Image file not found at: D://projects//VOICEAi//icon.png
+2025-02-14 00:31:17,083 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-02-14 00:32:02,286 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "c:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-03-28 23:39:30,310 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-03-28 23:40:56,066 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-06-02 14:25:40,338 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-06-02 14:25:50,290 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-06-25 21:20:54,884 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-06-25 21:21:41,937 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-08-24 21:45:19,400 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "d:\projects\VOICEAi\python.py", line 137, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 71, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "d:\projects\VOICEAi\python.py", line 36, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-09-27 23:31:12,497 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 237, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 124, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 67, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-09-27 23:31:29,865 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 237, in on_click
+    activate_assistant()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 124, in activate_assistant
+    query = takeCommand().lower()
+            ~~~~~~~~~~~^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 67, in takeCommand
+    with sr.Microphone() as source:
+         ~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-09-27 23:45:07,943 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 237, in on_click
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 124, in activate_assistant
+    while True:
+    
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 67, in takeCommand
+    """Listens for user input from the microphone and returns the recognized text."""
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-09-28 00:23:53,940 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 322, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-09-28 00:27:26,686 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 322, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-09-28 00:39:48,273 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 103, in get_pyaudio
+    import pyaudio
+ModuleNotFoundError: No module named 'pyaudio'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 237, in on_click
+    except Exception as e:
+    ^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 124, in activate_assistant
+    else:
+    
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 67, in takeCommand
+    else:
+    
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 75, in __init__
+    self.pyaudio_module = self.get_pyaudio()
+                          ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\speech_recognition\__init__.py", line 105, in get_pyaudio
+    raise AttributeError("Could not find PyAudio; check installation")
+AttributeError: Could not find PyAudio; check installation
+2025-09-28 00:39:52,222 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 356, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-10-08 12:38:17,430 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "C:\Users\hp\AppData\Local\Programs\Python\Python313\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 356, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-10-08 12:43:00,367 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 356, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-10-09 23:20:37,285 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 343, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-10-10 09:44:32,457 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 344, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given
+2025-10-10 10:30:13,842 - ERROR - An error occurred when calling message handler
+Traceback (most recent call last):
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        uMsg, lambda w, l: 0)(wParam, lParam) or 0)
+        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "D:\projects\VOICEAi\.venv\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\projects\VOICEAi\bunny_assistant.py", line 345, in on_click
+    icon.update_menu(Menu(
+    ~~~~~~~~~~~~~~~~^^^^^^
+        MenuItem("Assistant Active", None, enabled=False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MenuItem("Quit", on_click)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+TypeError: Icon.update_menu() takes 1 positional argument but 2 were given

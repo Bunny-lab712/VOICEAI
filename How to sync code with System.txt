@@ -1,0 +1,18 @@
+Windows:
+
+Startup Folder:
+
+The simplest method is to place a shortcut to your Python script in the Startup folder.
+To find the Startup folder, press Win + R, type shell:startup, and press Enter.
+Create a shortcut to your Python script (right-click the script, select "Create shortcut").
+Move the shortcut into the Startup folder.
+Task Scheduler (More Control):
+
+Open Task Scheduler (search for it in the Start Menu).
+Click "Create Basic Task..." in the right-hand pane.
+Give the task a name (e.g., "Voice Assistant Startup").
+Set the trigger to "When the computer starts."
+Set the action to "Start a program."
+In the "Program/script" field, enter python.
+In the "Add arguments (optional)" field, enter the full path to your Python script (e.g., D:\projects\VOICEAi\your_script_name.py).
+Click "Finish."

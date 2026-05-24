@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Voice Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            background-color: #0a0a1a; /* Very dark indigo background */
+        }
+        /* Style for the 3D canvas (Full screen background) */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+        }
+        /* Style the main application container to center content */
+        #app-container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        /* Custom loading animation for mic button */
+        .listening-pulse {
+            animation: ring 1.2s infinite;
+        }
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(192, 38, 211, 0.7); } /* Purple glow */
+            70% { box-shadow: 0 0 0 15px rgba(192, 38, 211, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(192, 38, 211, 0); }
+        }
+        /* Custom utility for the gradient text for the "Bunny" title */
+        .gradient-text {
+            /* Using RGBA for transparent gradient colors */
+            background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.6), rgba(212, 153, 255, 0.4), rgba(192, 38, 211, 0.3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            /* Applying a very subtle white text shadow for definition against the dark background */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .gradient-text {
+                font-size: 4rem; /* Smaller title on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="three-canvas"></canvas>
+
+    <div id="start-screen" class="absolute inset-0 flex flex-col items-center justify-center z-20 bg-gray-900/90 backdrop-blur-lg">
+        <h1 class="text-9xl font-extrabold mb-10 gradient-text">Bunny</h1>
+        
+        <button onclick="startApp()" class="px-10 py-4 text-2xl font-semibold rounded-full 
+                             bg-fuchsia-600 text-white shadow-xl shadow-fuchsia-800/50 
+                             transition-all duration-300 hover:bg-fuchsia-700 
+                             focus:outline-none focus:ring-4 focus:ring-fuchsia-300 active:scale-95">
+            Start Bunny
+        </button>
+        <p class="text-gray-400 mt-4">Initiate the Voice Assistant Interface</p>
+    </div>
+
+
+    <div id="app-container" class="hidden">
+        
+        <h1 class="text-7xl font-black mb-2 gradient-text">
+            Bunny
+        </h1>
+        <p id="status-message-top" class="text-xl text-indigo-400 mb-20 drop-shadow-sm font-light">
+            Click Start Bunny to begin...
+        </p>
+
+        <div id="search-mic-container" class="w-full max-w-lg flex items-center bg-gray-800 rounded-2xl shadow-2xl p-2 transition-all duration-300 hover:shadow-indigo-700/50 border border-gray-700">
+            
+            <input type="text" id="search-input" 
+                           class="flex-grow py-3 px-4 text-lg bg-transparent text-white focus:outline-none placeholder-gray-500" 
+                           placeholder="Ask Bunny anything..."
+                           onkeydown="if(event.key === 'Enter') processInput()">
+            
+            <button id="mic-button" 
+                             class="w-14 h-14 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shadow-lg transition-all duration-200 hover:bg-fuchsia-700 focus:outline-none focus:ring-4 focus:ring-fuchsia-300 active:scale-95" 
+                             onclick="toggleListening()">
+                <svg id="mic-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7v0a7 7 0 01-7-7v0a7 7 0 0114 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18v3m3-3v3m-6-3v3m10 0H2"></path></svg>
+            </button>
+        </div>
+
+        <div class="w-full max-w-lg mt-8 p-6 text-center rounded-2xl bg-gray-900 bg-opacity-70 shadow-2xl min-h-[120px] flex flex-col justify-center border border-gray-700/50">
+            <div id="spinner-container" class="hidden flex justify-center py-2">
+                <div class="w-8 h-8 border-4 border-fuchsia-300 border-t-fuchsia-600 rounded-full animate-spin"></div>
+            </div>
+            
+            <p id="response-output" class="text-gray-300 text-lg font-medium"></p>
+            <p id="status-message" class="text-sm text-gray-500 mt-2 h-5"></p>
+        </div>
+        
+        <button id="speak-toggle" onclick="toggleSpeaking()" class="mt-4 p-2.5 rounded-full bg-gray-700 text-white transition-colors hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400">
+            <svg id="speaker-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464A6 6 0 0118 12c0 2.208-.857 4.288-2.464 5.864M12 10.5h.01M16 12a4 4 0 11-8 0 4 4 0 018 0zM5.384 12c0-2.347.876-4.48 2.384-6M18.91 5c-1.359-1.458-3.018-2.5-4.7-2.986M5.09 5c-1.681.486-3.34 1.528-4.7 2.986"></path></svg>
+        </button>
+
+        <p id="mic-warning" class="text-xs text-red-400 text-center mt-2 hidden">
+            Warning: Speech Recognition is not supported by your browser.
+        </p>
+    </div>
+
+    <script>
+        // --- Global State and Constants ---
+        const API_KEY = ""; // Canvas will automatically provide this at runtime
+        
+        // Language Model (LLM) for processing queries
+        const LLM_MODEL = 'gemini-2.5-flash-preview-05-20';
+        const LLM_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${LLM_MODEL}:generateContent?key=${API_KEY}`;
+        
+        // Text-to-Speech (TTS) for voice output
+        const TTS_MODEL_NAME = "gemini-2.5-flash-preview-tts";
+        const TTS_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL_NAME}:generateContent?key=${API_KEY}`;
+        const TTS_VOICE = 'Puck'; // Upbeat Neutral voice chosen for the "Bunny" persona
+        
+        const FFT_SIZE = 2048; // Standard size for audio analysis
+
+        let recognition = null;
+        let isListening = false;
+        let isSpeakingEnabled = true;
+        let currentAudio = null; // To hold the currently playing HTML Audio element
+
+        // --- Audio Analysis Globals ---
+        let audioContext = null;
+        let analyser = null;
+        let dataArray = null;
+        let source = null;
+
+        // --- Three.js Globals ---
+        let scene, camera, renderer, particles;
+        let mouseX = 0, mouseY = 0;
+        let originalPositions; // To store initial positions for organic movement
+
+        // --- DOM Elements ---
+        const startScreen = document.getElementById('start-screen'); 
+        const appContainer = document.getElementById('app-container');
+        const micButton = document.getElementById('mic-button');
+        const searchInput = document.getElementById('search-input');
+        const statusMessage = document.getElementById('status-message');
+        const statusMessageTop = document.getElementById('status-message-top');
+        const responseOutput = document.getElementById('response-output');
+        const spinnerContainer = document.getElementById('spinner-container');
+        const micWarning = document.getElementById('mic-warning');
+        const speakerIcon = document.getElementById('speaker-icon');
+        const speakToggle = document.getElementById('speak-toggle');
+        const threeCanvas = document.getElementById('three-canvas');
+
+        // --- Audio Helper Functions (For Gemini TTS) ---
+
+        /**
+         * Converts a base64 string to an ArrayBuffer.
+         * @param {string} base64 The base64 encoded string.
+         * @returns {ArrayBuffer}
+         */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Converts signed 16-bit PCM audio data to a WAV Blob.
+         * @param {Int16Array} pcm16 The raw PCM data.
+         * @param {number} sampleRate The sample rate (e.g., 24000).
+         * @returns {Blob} A WAV audio blob.
+         */
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bitDepth = 16;
+            const bytesPerSample = bitDepth / 8;
+            const buffer = new ArrayBuffer(44 + pcm16.length * bytesPerSample);
+            const view = new DataView(buffer);
+            let offset = 0;
+
+            function writeString(s) {
+                for (let i = 0; i < s.length; i++) {
+                    view.setUint8(offset + i, s.charCodeAt(i));
+                }
+                offset += s.length;
+            }
+
+            // RIFF chunk
+            writeString('RIFF');
+            view.setUint32(offset, 36 + pcm16.length * bytesPerSample, true); offset += 4;
+            writeString('WAVE');
+
+            // FMT chunk
+            writeString('fmt ');
+            view.setUint32(offset, 16, true); offset += 4;      // Chunk size
+            view.setUint16(offset, 1, true); offset += 2;      // Audio format (1 = PCM)
+            view.setUint16(offset, numChannels, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, sampleRate * numChannels * bytesPerSample, true); offset += 4; // Byte rate
+            view.setUint16(offset, numChannels * bytesPerSample, true); offset += 2; // Block align
+            view.setUint16(offset, bitDepth, true); offset += 2;
+
+            // DATA chunk
+            writeString('data');
+            view.setUint32(offset, pcm16.length * bytesPerSample, true); offset += 4;
+
+            // Write PCM data
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+
+        /**
+         * Retries a fetch request with exponential backoff on failure.
+         */
+        async function exponentialBackoffFetch(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    }
+                    // For non-200 responses, throw an error to trigger retry logic
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error; // Throw final error if max retries reached
+                    }
+                    // Wait with exponential backoff
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // --- Core Utility Functions ---
+
+        function updateMicUI(listening) {
+            isListening = listening;
+            
+            // Visual feedback on the microphone button: changes color and applies pulse animation
+            micButton.classList.toggle('bg-red-500', listening);
+            micButton.classList.toggle('bg-fuchsia-600', !listening);
+            micButton.classList.toggle('hover:bg-red-600', listening);
+            micButton.classList.toggle('hover:bg-fuchsia-700', !listening);
+            micButton.classList.toggle('listening-pulse', listening);
+
+            searchInput.disabled = listening; // Disable input while listening
+            
+            if (listening) {
+                statusMessage.textContent = '';
+                statusMessageTop.textContent = 'Listening... Speak now.';
+                responseOutput.textContent = ''; // Clear previous response
+            } else {
+                // Subtle prompt when idle
+                statusMessageTop.textContent = 'How can I assist you?'; 
+            }
+        }
+        
+        function processInput() {
+            const query = searchInput.value.trim();
+            if (query) {
+                searchInput.value = ''; // Clear input field
+                processQuery(query);
+            }
+        }
+
+        function displayResponse(responseText, sender) {
+            if (sender === 'user') {
+                statusMessage.textContent = 'Query: ' + (responseText.length > 50 ? responseText.substring(0, 50) + '...' : responseText);
+                responseOutput.innerHTML = '';
+            } else {
+                responseOutput.innerHTML = `<span class="text-fuchsia-400 font-bold">Bunny:</span> ${responseText}`;
+                statusMessage.textContent = 'Response complete.';
+            }
+        }
+
+        /**
+         * Generates and plays audio using the Gemini TTS API.
+         */
+        async function speakText(text) {
+            if (!isSpeakingEnabled) return;
+
+            // Stop any current playback
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            // Prevent blocking the status message if processing is still ongoing (spinner visible)
+            if (spinnerContainer.classList.contains('hidden')) {
+                statusMessage.textContent = 'Generating high-quality voice...'; 
+            }
+            speakToggle.disabled = true;
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: text }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                // Use the chosen high-quality voice
+                                prebuiltVoiceConfig: { voiceName: TTS_VOICE } 
+                            }
+                        }
+                    },
+                    model: TTS_MODEL_NAME
+                };
+
+                const response = await exponentialBackoffFetch(TTS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (!audioData || !mimeType || !mimeType.startsWith("audio/L16")) {
+                    console.error("TTS API Response Error:", result);
+                    statusMessage.textContent = "Voice generation failed.";
+                    return;
+                }
+
+                const rateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000; 
+
+                const pcmDataBuffer = base64ToArrayBuffer(audioData);
+                const pcm16 = new Int16Array(pcmDataBuffer);
+                const wavBlob = pcmToWav(pcm16, sampleRate);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                
+                // Use a standard HTML Audio element for playback
+                currentAudio = new Audio(audioUrl);
+                
+                // Attempt to hook up for visualization (requires audioContext to be running)
+                if (audioContext && audioContext.state === 'running') {
+                    const audioSource = audioContext.createMediaElementSource(currentAudio);
+                    audioSource.connect(analyser); // Connect the playing audio to the analyser
+                    analyser.connect(audioContext.destination); // Ensure audio is routed to speakers
+                }
+
+                currentAudio.play();
+                
+                // Clean up when audio finishes
+                currentAudio.onended = () => {
+                    currentAudio = null;
+                    // Only update status if the spinner is not visible (i.e., LLM is done processing)
+                    if (spinnerContainer.classList.contains('hidden')) {
+                            statusMessage.textContent = 'Response complete.'; 
+                    }
+                };
+                
+                statusMessage.textContent = 'Speaking...';
+
+            } catch (error) {
+                console.error("Gemini TTS Error:", error);
+                statusMessage.textContent = "Error generating speech.";
+            } finally {
+                speakToggle.disabled = false;
+            }
+        }
+
+        function toggleSpeaking() {
+            isSpeakingEnabled = !isSpeakingEnabled;
+            speakToggle.classList.toggle('bg-gray-700', isSpeakingEnabled);
+            speakToggle.classList.toggle('bg-fuchsia-600', !isSpeakingEnabled); // Changed to fuchsia when muted for visibility
+            speakToggle.classList.toggle('text-white', true);
+
+            if (isSpeakingEnabled) {
+                // Speaker is ON
+                speakerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464A6 6 0 0118 12c0 2.208-.857 4.288-2.464 5.864M12 10.5h.01M16 12a4 4 0 11-8 0 4 4 0 018 0zM5.384 12c0-2.347.876-4.48 2.384-6M18.91 5c-1.359-1.458-3.018-2.5-4.7-2.986M5.09 5c-1.681.486-3.34 1.528-4.7 2.986"></path>`;
+                statusMessage.textContent = 'High-quality voice output enabled.';
+            } else {
+                // Speaker is OFF (muted)
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                speakerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>`;
+                statusMessage.textContent = 'Voice output disabled.';
+            }
+        }
+
+        // --- Microphone and Audio Analysis Setup (New) ---
+
+        /**
+         * Initializes the Web Audio API and hooks up the microphone for analysis.
+         */
+        async function initMicrophone() {
+            if (analyser) return; // Already initialized
+
+            try {
+                // Request user media (mic access)
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                // Need to resume context if it's suspended (e.g., after user interaction)
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
+
+                analyser = audioContext.createAnalyser();
+                
+                analyser.fftSize = FFT_SIZE; 
+                // frequencyBinCount is always half of fftSize
+                dataArray = new Uint8Array(analyser.frequencyBinCount); 
+                
+                source = audioContext.createMediaStreamSource(stream);
+                source.connect(analyser);
+                
+                // source.connect(audioContext.destination); // Commented out to prevent echo for simplicity
+
+                console.log("Microphone initialized for visualization.");
+
+            } catch (error) {
+                console.error('Error accessing microphone for visualization:', error);
+                // Update top status to reflect error/static visualization
+                statusMessageTop.textContent = 'Mic access denied. Visualization will be static.'; 
+            }
+        }
+
+
+        // --- Speech Recognition Setup ---
+        
+        function initRecognition() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                micButton.disabled = true;
+                micWarning.classList.remove('hidden');
+                statusMessageTop.textContent = 'Speech commands unavailable.';
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                updateMicUI(true);
+            };
+
+            recognition.onresult = (event) => {
+                const userQuery = event.results[0][0].transcript;
+                recognition.stop();
+                updateMicUI(false);
+                displayResponse(userQuery, 'user');
+                processQuery(userQuery);
+            };
+
+            recognition.onerror = (event) => {
+                if (event.error !== 'no-speech') {
+                    console.error('Speech Recognition Error:', event.error);
+                    statusMessage.textContent = `Error: ${event.error}.`;
+                    speakText('I encountered a microphone error. Please try typing your query.');
+                } else if (event.error === 'no-speech') {
+                    statusMessage.textContent = 'No speech detected.';
+                    speakText('I didn\'t hear anything. Please try again.');
+                }
+                recognition.stop();
+                updateMicUI(false);
+                // More relevant message on error
+                statusMessageTop.textContent = 'Please type your query or try the mic again.';
+            };
+
+            recognition.onend = () => {
+                // If it ended naturally and wasn't manually stopped, ensure UI resets
+                if (isListening) {
+                    updateMicUI(false); 
+                    // Subtle prompt after end
+                    statusMessageTop.textContent = 'How can I assist you?'; 
+                }
+            };
+        }
+
+        function toggleListening() {
+            if (!recognition) return;
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                try {
+                    // Ensure the audio context is running when interaction happens
+                    if (audioContext && audioContext.state === 'suspended') {
+                           audioContext.resume();
+                    }
+
+                    // Start mic analysis if it wasn't started by startApp (e.g., if mic was initially denied)
+                    if (!analyser) {
+                        initMicrophone();
+                    }
+                    recognition.start();
+                } catch (e) {
+                    console.error('Recognition Start Error:', e);
+                }
+            }
+        }
+
+        // --- Three.js Setup and Animation ---
+
+        function initThreeJS() {
+            scene = new THREE.Scene();
+            
+            // Camera setup
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 25; 
+
+            // Renderer setup
+            renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true, alpha: false }); 
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setClearColor(0x0a0a1a, 1); 
+
+            // Create Particles
+            const particleCount = 6000; // Increased count for density
+            const geometry = new THREE.BufferGeometry();
+            const positions = [];
+            const colors = [];
+            const color = new THREE.Color();
+            originalPositions = [];
+            
+            const maxRadius = 15; 
+
+            for (let i = 0; i < particleCount; i++) {
+                // Initialize particles randomly within a sphere for a cloud/volumetric effect
+                const radius = maxRadius * Math.cbrt(Math.random()); 
+                const phi = Math.acos(2 * Math.random() - 1); // Latitude
+                const theta = Math.random() * Math.PI * 2; // Longitude
+
+                const x = radius * Math.sin(phi) * Math.cos(theta);
+                const y = radius * Math.sin(phi) * Math.sin(theta);
+                const z = radius * Math.cos(phi);
+
+                positions.push(x, y, z);
+                originalPositions.push(x, y, z); // Store initial position
+
+                // Initial particle color: light magenta/purple
+                color.setHSL(0.85, 0.8, 0.85); 
+                color.offsetHSL(0, 0, (Math.random() - 0.5) * 0.1); 
+                colors.push(color.r, color.g, color.b);
+            }
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({ 
+                size: 0.15, // Very small for wispy look
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8, 
+                blending: THREE.AdditiveBlending // Makes particles glow
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('mousemove', onDocumentMouseMove, false);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onDocumentMouseMove(event) {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = Date.now() * 0.001;
+            const positions = particles.geometry.attributes.position.array;
+            const count = positions.length / 3;
+            
+            // Base properties
+            let baseTurbulence = 0.05; 
+            let pulseScale = 1.0; 
+            let pulseSpeed = 0.5; 
+            let colorVibrance = 0.8;
+            
+            // --- Audio Reactive Logic ---
+            if (analyser && dataArray) {
+                // Ensure audioContext is active if it was suspended
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume().catch(e => console.log('AudioContext resume failed:', e));
+                }
+                
+                analyser.getByteFrequencyData(dataArray);
+                
+                // 1. Calculate Overall Volume (Magnitude)
+                const overallAverage = dataArray.reduce((acc, val) => acc + val, 0) / dataArray.length;
+                const audioMagnitude = overallAverage / 255; // Normalize to 0-1 scale
+
+                // 2. Calculate Low Frequency (Bass) for intense movement
+                const lowFreqBins = Math.floor(dataArray.length / 8); // Focus on the lowest frequencies
+                const lowFreqSum = dataArray.slice(0, lowFreqBins).reduce((acc, val) => acc + val, 0);
+                const lowFreqAverage = lowFreqSum / lowFreqBins;
+                
+                // Boost turbulence based on low frequency energy (Max 5x boost)
+                const lowFrequencyBoost = 1.0 + (lowFreqAverage / 255) * 4.0; 
+                baseTurbulence *= lowFrequencyBoost; 
+
+                // Use the overall magnitude to drive pulse scale (Max 10% pulse)
+                pulseScale = 1.0 + audioMagnitude * 0.1; 
+                pulseSpeed = 2.0 + audioMagnitude * 6.0; // Accelerate pulse speed with volume
+
+                // Use the magnitude for color brightness/vibrance
+                colorVibrance = 0.8 + audioMagnitude * 0.2; // Min 0.8, Max 1.0
+                
+            } 
+            
+            // Apply the calculated audio effects to the particles
+            
+            // Particle Color Shift (Subtle rainbow-like effect mixed with intensity)
+            const listeningH = 0.85 + Math.sin(time * 0.5) * 0.05;
+            particles.material.color.setHSL(listeningH, colorVibrance, 0.85);
+            
+            // Calculate the current breathing pulse scale
+            pulseScale = 1.0 + Math.sin(time * pulseSpeed) * (pulseScale - 1.0); // Apply calculated scale factor
+            
+            // Volumetric Fluid Motion Simulation
+            for (let i = 0; i < count; i++) {
+                const i3 = i * 3;
+
+                const ox = originalPositions[i3];
+                const oy = originalPositions[i3 + 1];
+                const oz = originalPositions[i3 + 2];
+
+                // 1. Organic Turbulence: Shakes with the bass (baseTurbulence is audio-driven)
+                let x = ox + Math.sin(ox * 0.3 + time * 0.2) * baseTurbulence;
+                let y = oy + Math.cos(oy * 0.3 + time * 0.25) * baseTurbulence;
+                let z = oz + Math.sin(oz * 0.3 + time * 0.3) * baseTurbulence;
+
+                // 2. Swirling/Rotation
+                const angle = time * 0.05 + i * 0.001;
+                const r = Math.sqrt(x * x + z * z);
+                
+                const newX = r * Math.cos(angle);
+                const newZ = r * Math.sin(angle);
+                
+                x = newX;
+                z = newZ;
+
+                // 3. Apply the 'Breathing' Pulse Scale (expands/contracts with overall volume)
+                x *= pulseScale;
+                y *= pulseScale;
+                z *= pulseScale;
+
+                positions[i3] = x;
+                positions[i3 + 1] = y;
+                positions[i3 + 2] = z;
+            }
+
+            particles.geometry.attributes.position.needsUpdate = true;
+            
+            // Mouse parallax movement 
+            camera.position.x += (mouseX * 5 - camera.position.x) * 0.01;
+            camera.position.y += (-mouseY * 5 - camera.position.y) * 0.01;
+
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+
+
+        // --- Gemini API Handler (UPDATED FOR INFO RETRIEVAL) ---
+
+        async function processQuery(query) {
+            if (!query) {
+                statusMessage.textContent = 'Ready to listen...';
+                return;
+            }
+
+            spinnerContainer.classList.remove('hidden');
+            statusMessage.textContent = 'Processing query with Bunny...';
+            responseOutput.innerHTML = '';
+            
+            try {
+                // --- 1. Call the Tool (Google Search) ---
+                const searchPayload = {
+                    contents: [{ parts: [{ text: query }] }],
+                    config: {
+                        // Crucial: Enabling the Google Search tool for grounding
+                        tools: [{ googleSearch: {} }], 
+                        systemInstruction: "You are 'Bunny', an upbeat, friendly, and concise voice assistant with a vibrant, helpful personality. Always use the provided Google Search results to answer the user's question, unless the question is purely conversational or about yourself. Keep your answers brief, engaging, and to the point. Use simple language and appropriate emojis. Your goal is to be a quick, reliable, and cheerful source of information.",
+                    }
+                };
+
+                statusMessage.textContent = 'Bunny is searching for information... 🌐';
+                
+                // This single call handles the search, grounding, and response generation
+                const searchResponse = await exponentialBackoffFetch(LLM_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(searchPayload)
+                });
+
+                const searchResult = await searchResponse.json();
+                
+                // Extract the final text response
+                const llmResponseText = searchResult.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (llmResponseText) {
+                    displayResponse(llmResponseText, 'llm');
+                    speakText(llmResponseText); // Speak the response
+                } else if (searchResult.error) {
+                    console.error("LLM API Error:", searchResult.error);
+                    const errorMsg = `Oops! I hit an error: ${searchResult.error.message.substring(0, 100)}. Try asking something else! 🐰`;
+                    displayResponse(errorMsg, 'llm');
+                    speakText('Sorry, I couldn\'t find an answer.');
+                } else {
+                     // Catch for safety/unparsable response
+                    const safetyMsg = 'My apologies, I couldn\'t generate a clear response for that query. Please try a different question!';
+                    displayResponse(safetyMsg, 'llm');
+                    speakText('I can\'t answer that. Please try again.');
+                }
+
+            } catch (error) {
+                console.error("Fetch or Gemini Error:", error);
+                const errorMsg = `My circuits are glitching! Connection error: ${error.message}. Please check your connection and try again. 🛠️`;
+                displayResponse(errorMsg, 'llm');
+                speakText('I lost my connection. Can you check your internet?');
+            } finally {
+                spinnerContainer.classList.add('hidden');
+            }
+        }
+
+
+        // --- Application Initialization ---
+
+        /**
+         * Handles the transition from the start screen to the main app interface.
+         */
+        function startApp() {
+            // 1. Hide the Start Screen and Show the Main App
+            startScreen.style.opacity = 0;
+            setTimeout(() => {
+                startScreen.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                appContainer.style.opacity = 1;
+                
+                // Initial setup message
+                statusMessageTop.textContent = 'How can I assist you?';
+                statusMessage.textContent = 'Tap the mic or type a question.';
+            }, 300); // Wait for fade out transition
+
+            // 2. Initialize Core Components
+            initRecognition();
+            initMicrophone();
+        }
+
+        // --- Initial Load Setup ---
+
+        window.onload = () => {
+            // Initialize Three.js on load so the background is visible on the start screen
+            initThreeJS();
+            animate();
+            
+            // Add event listener for the start button defined in the HTML
+            document.querySelector('#start-screen button').onclick = startApp;
+        };
+    </script>
+</body>
+</html>

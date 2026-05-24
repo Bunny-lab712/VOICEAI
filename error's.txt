@@ -1,0 +1,3 @@
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser 
+If environment is not created then run powershell as admistrator and run the above one in the powershell 
+then run the .venv/Scripts/activate
